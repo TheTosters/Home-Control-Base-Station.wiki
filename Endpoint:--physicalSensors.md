@@ -62,6 +62,16 @@ where value can be one of:
  * inProgress - scan is still ongoing, wait some time and check again.
  * empty - scan has been finished, but no sensors are found.
 
+## Add physical sensor to logic engine.
+
+If a set of sensors need to be add to engine without scan call to endpoint without cmd but with method POST can be done. Body of request must be a JSON with one Physical Sensor structure (refer to other commands to see structure). This data will be passed to logic engine. 
+
+call[POST]: http://server/physicalSensors
+
+Response has no content, following http codes can be returned:
+ * 200 OK - action finished with success.
+ * 409 CONFLICT - id given in post data is invalid, sensor with this id is already present in logic.
+
 ## Add scanned physical sensor to logic engine.
 
 If new sensor is found through scan, it can be later added to logic engine. To do so command **addScanned** with two arguments should be executed. 
@@ -77,4 +87,30 @@ Response has no content, following http codes can be returned:
  * 409 CONFLICT - id given by newId is invalid, sensor with this id is already present in logic.
  * 404 NOT FOUND - id given by scanId is invalid, sensor with this id is not present in last scan results.
 
+## Remove sensor from logic engine.
+
+To remove any sensor from logic engine call endpoint without any cmd but with method DELETE. Only one argument to this action is sensorId.
+
+call[DELETE]: http://server/physicalSensors?sensorId=xxx
+
+Response has no content, following http codes can be returned:
+ * 200 OK - action finished with success.
+ * 404 NOT FOUND - id given by sensorId is invalid, sensor with this id is not known.
+
+Arguments:
+ * sensorId - id of sensor to remove.
+
+
+## Check latest measurement fetched from sensors.
+
+To obtain latests measurements which was fetched from physical sensors cmd=measurements can be used. To perform more advanced query refer to endpoint /measurements.
+
+call[GET]: http://server/physicalSensors?cmd=measurements&sensorId=xxx
+
+Arguments:
+ * sensorId - optional id of sensor to narrow response, if omitted all sensors values will be returned
+
+response in JSON:
+
+    to be documented...
 
