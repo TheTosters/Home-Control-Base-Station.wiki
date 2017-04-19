@@ -112,5 +112,5 @@ Arguments:
 
 response in JSON:
 
-    to be documented...
+    [{"id":20000,"timestamp":1492587713,"type":1,"value":25.31}]
 
