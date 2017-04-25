@@ -71,11 +71,18 @@ __Remarks: It might be upgraded in future to change blinker time (or disable), t
 *Example*: CSA1  
 *Description*: Configure one of power management factors, meaningful only when CSM=2. Used to configure system Watch Dog to keep node in CSM=1 state after last character received from serial communication (BTLE). When seconds count goes to zero, power management mode will be switched to CSM=2.
 
+### Configures output GPIO state
+*Command[QRS]*: COD[series of numbers]  
+*Argument*: series of numbers: gpio index, gpio state  
+*Example*: COD0,0  
+*Description*: Sets default state for GPIO output pins. Amount of available indexes is Hardware specific. There can be two states set 0-low, 1-high. This mean that after reset sensor node will set requested state on proper pin. For example COD0,1 instructs node to set first GPIO to state high, from this moment this is default state for this GPIO.
+
+
 ## Read measurement group commands (prefix R)
 Commands used to read values from sensors. Usually node responds with Vxx command.
 
 ### Request Temperature History
-*Command[Q]*: RTH[number]  
+*Command[Q]*: RTH[number] or RTH  
 *Argument*: 
 * [number] - if given then number of historical data to retrieve
 * [none] - request to do measurement right now, include it into history, and return it's value  
@@ -94,6 +101,15 @@ Commands which are usually response to Rxx commands. Main purpose is to read sen
 
 ## Auxiliary group commands (prefix A)
 Commands which doesn't fall into other categories.
+
+### Request temporary change of output GPIO state
+*Command[QRS]*: AOS[number] or AOS[sequence of numbers]  
+*Argument*: 
+* sequence of numbers if format (gpio index, gpio state, duration in seconds)  
+* number - index of GPIO to retrieve.
+
+*Example*: AOS(0,1,300)  
+*Description*: Request change of GPIO state to low/high for given amount of time, after this time GPIO will switch to default state (see COD command). For example AOS(0,1,300) means: set GPIO 0 to HIGH for 300 seconds. After 300 seconds GPIO will be moved to default state (which can be HIGH or LOW). If instead of sequence single number is given this command works as query, as a response you should get sequence (GPIO index, current state, duration) where duration informs you how long this state will be preserved, if duration equals zero then this is default state.
 
 ### Request Reset System
 *Command[S]*: ARS[number]  
