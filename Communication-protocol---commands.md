@@ -90,6 +90,15 @@ Commands used to read values from sensors. Usually node responds with Vxx comman
 *Example*: RTH1  
 *Description*: This command works in two modes. Sensor node do measurements periodically (see CTP command) and stores it in RAM. If RTH+number is send, then as a result series of data will be returned. Those will be historical data (amount of them is HW specific). This execution doesn't affect actual measurements plan. However if you want to force measurement right now, send command without any number. This will execute measurement right now, add this value to historical data, and return it immediately. As a response to this command VTH command will be returned. 
 
+### Request Power History
+*Command[Q]*: RPH[number] or RTH  
+*Argument*: 
+* [number] - if given then number of historical data to retrieve
+* [none] - request to do measurement right now, include it into history, and return it's value  
+
+*Example*: RPH1  
+*Description*: This command works in two modes. Sensor node do measurements periodically (see CPP command) and stores it in RAM. If RPH+number is send, then as a result series of data will be returned. Those will be historical data (amount of them is HW specific). This execution doesn't affect actual measurements plan. However if you want to force measurement right now, send command without any number. This will execute measurement right now, add this value to historical data, and return it immediately. As a response to this command VPH command will be returned. 
+
 ## Return value group commands (prefix V)
 Commands which are usually response to Rxx commands. Main purpose is to read sensors or configuration values.
 
@@ -98,6 +107,12 @@ Commands which are usually response to Rxx commands. Main purpose is to read sen
 *Argument*: [series of sequences] - one or several sequences in format (timestamp,temperature)  
 *Example*: VTM(1,25.87)  
 *Description*: Response to command RTH, it returns values measured by temperature sensor. Format of data is series of number sequences (timestamp1,temperature1),(timestamp2,temperature2)... Order of timestamps is ascending, so first one is the newest measurement, next one was older, and older, and older. Timestamp is calculated from current time and it's given in seconds, so reading (24,21.1) means that 24 seconds ago measured temperature was 21.1 deg C. Because timestamp is calculated from last measurement result VTM(14,25.81)(25,25.75)(25,25.81) means: 14 seconds ago temperature was 25.81, 14+25 seconds ago temperature was 25.75, and 14+25+25 seconds ago temperature was 25.81. Amount of historical data returned by this value depends on argument of RTH command, and internal buffer of sensor node.
+
+### Deliver power history
+*Command[R]*: VPM[series of sequences]  
+*Argument*: [series of sequences] - one or several sequences in format (timestamp,voltage)  
+*Example*: VPM(1,25.87)  
+*Description*: Response to command RPH, it returns values measured as a power supply voltage. Format of data is series of number sequences (timestamp1,power1),(timestamp2,power2)... Order of timestamps is ascending, so first one is the newest measurement, next one was older, and older, and older. Timestamp is calculated from current time and it's given in seconds, so reading (24,1.47) means that 24 seconds ago measured voltage was 1.47 deg C. Because timestamp is calculated from last measurement result VPM(14,1.81)(25,1.75)(25,1.80) means: 14 seconds ago voltage was 1.81, 14+25 seconds ago voltage was 1.75, and 14+25+25 seconds ago voltage was 1.80. Amount of historical data returned by this value depends on argument of RPH command, and internal buffer of sensor node.
 
 ## Auxiliary group commands (prefix A)
 Commands which doesn't fall into other categories.
